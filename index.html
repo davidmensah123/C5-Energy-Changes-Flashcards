@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCSE Chemistry: Energy Changes Flashcards</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .preserve-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        .flipped {
+            transform: rotateY(180deg);
+        }
+        /* Custom scrollbar for definition text if it's long */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen font-sans text-slate-900">
+
+    <div class="max-w-4xl mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="text-3xl font-bold text-indigo-700 mb-2">GCSE Chemistry Unit 5</h1>
+            <p class="text-xl text-slate-600 font-medium">Energy Changes Interactive Flashcards</p>
+            <div class="mt-4 flex justify-center gap-4">
+                <span id="progress-text" class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm font-semibold">
+                    Card 1 of 12
+                </span>
+                <button id="shuffle-btn" class="text-sm bg-slate-200 hover:bg-slate-300 transition-colors px-3 py-1 rounded-full font-medium">
+                    Shuffle Deck
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Card Container -->
+        <main class="flex flex-col items-center">
+            <div id="flashcard-container" class="perspective-1000 w-full max-w-lg h-80 cursor-pointer mb-8 group">
+                <div id="card-inner" class="relative w-full h-full transition-transform duration-500 preserve-3d shadow-xl rounded-2xl">
+                    
+                    <!-- Front Side -->
+                    <div class="absolute inset-0 backface-hidden bg-white border-2 border-indigo-100 rounded-2xl flex flex-col items-center justify-center p-8 text-center shadow-sm">
+                        <span class="text-xs uppercase tracking-widest text-indigo-400 font-bold mb-4">Keyword</span>
+                        <h2 id="card-term" class="text-3xl font-bold text-slate-800 leading-tight"></h2>
+                        <p class="mt-6 text-slate-400 text-sm italic">Click to flip</p>
+                    </div>
+
+                    <!-- Back Side -->
+                    <div class="absolute inset-0 backface-hidden bg-indigo-600 text-white border-2 border-indigo-500 rounded-2xl flex flex-col items-center justify-center p-8 text-center shadow-sm rotate-y-180">
+                        <span class="text-xs uppercase tracking-widest text-indigo-200 font-bold mb-4">Definition</span>
+                        <div id="card-definition-container" class="overflow-y-auto custom-scrollbar max-h-48 w-full px-2">
+                             <p id="card-definition" class="text-lg md:text-xl font-medium leading-relaxed"></p>
+                        </div>
+                        <p class="mt-6 text-indigo-200 text-sm italic">Click to flip back</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex items-center gap-6">
+                <button id="prev-btn" class="p-4 bg-white hover:bg-slate-100 rounded-full shadow-md transition-all active:scale-95 border border-slate-200 group">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-slate-600 group-hover:text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                    </svg>
+                </button>
+
+                <div class="flex flex-col items-center">
+                    <div id="keyboard-hint" class="text-xs text-slate-400 mb-2 hidden md:block">
+                        Use <kbd class="px-2 py-1 bg-slate-200 rounded">Space</kbd> or <kbd class="px-2 py-1 bg-slate-200 rounded">Arrow Keys</kbd>
+                    </div>
+                    <button id="flip-btn" class="px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold shadow-lg transition-all active:transform active:translate-y-1">
+                        Reveal Definition
+                    </button>
+                </div>
+
+                <button id="next-btn" class="p-4 bg-white hover:bg-slate-100 rounded-full shadow-md transition-all active:scale-95 border border-slate-200 group">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-slate-600 group-hover:text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                </button>
+            </div>
+        </main>
+
+        <!-- Topic Overview -->
+        <section class="mt-16 bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+            <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Unit Summary
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-600">
+                <div class="p-3 bg-slate-50 rounded-lg">
+                    <strong class="text-indigo-600 block mb-1">Exothermic</strong>
+                    Heat is transferred to the surroundings. Temperature of surroundings increases.
+                </div>
+                <div class="p-3 bg-slate-50 rounded-lg">
+                    <strong class="text-indigo-600 block mb-1">Endothermic</strong>
+                    Heat is taken in from the surroundings. Temperature of surroundings decreases.
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const flashcards = [
+            { term: "Exothermic Reaction", definition: "A reaction that transfers energy to the surroundings so the temperature of the surroundings increases." },
+            { term: "Endothermic Reaction", definition: "A reaction that takes in energy from the surroundings so the temperature of the surroundings decreases." },
+            { term: "Activation Energy", definition: "The minimum amount of energy that particles must have to react." },
+            { term: "Reaction Profile", definition: "A graph showing the relative energies of reactants and products, the activation energy and the overall energy change of a reaction." },
+            { term: "Bond Breaking", definition: "An endothermic process because energy is required to break existing bonds." },
+            { term: "Bond Making", definition: "An exothermic process because energy is released when new bonds are formed." },
+            { term: "Energy Change", definition: "Sum of energy needed to break bonds − sum of energy released when bonds are formed." },
+            { term: "Electrochemical Cell", definition: "Contains chemicals which react to produce electricity. Consists of two different metals in contact with an electrolyte." },
+            { term: "Battery", definition: "Consists of two or more cells connected together in series to provide a greater voltage." },
+            { term: "Non-rechargeable Cells", definition: "Chemical reactions stop when one of the reactants has been used up. (e.g. alkaline batteries)." },
+            { term: "Fuel Cell", definition: "Supplied by an external source of fuel (e.g. hydrogen) and oxygen. The fuel is oxidised electrochemically to produce a voltage." },
+            { term: "Hydrogen Fuel Cell", definition: "Produces water as the only product, which is a major advantage over combustion engines." }
+        ];
+
+        let currentIndex = 0;
+        let isFlipped = false;
+        let shuffledCards = [...flashcards];
+
+        const cardInner = document.getElementById('card-inner');
+        const cardTerm = document.getElementById('card-term');
+        const cardDefinition = document.getElementById('card-definition');
+        const progressText = document.getElementById('progress-text');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const flipBtn = document.getElementById('flip-btn');
+        const shuffleBtn = document.getElementById('shuffle-btn');
+        const cardContainer = document.getElementById('flashcard-container');
+
+        function updateCard() {
+            // Reset flip state when moving to new card
+            isFlipped = false;
+            cardInner.classList.remove('flipped');
+            flipBtn.textContent = "Reveal Definition";
+            
+            // Set content
+            const currentCard = shuffledCards[currentIndex];
+            cardTerm.textContent = currentCard.term;
+            cardDefinition.textContent = currentCard.definition;
+            
+            // Update progress
+            progressText.textContent = `Card ${currentIndex + 1} of ${shuffledCards.length}`;
+            
+            // Handle disabled buttons
+            prevBtn.style.opacity = currentIndex === 0 ? "0.4" : "1";
+            nextBtn.style.opacity = currentIndex === shuffledCards.length - 1 ? "0.4" : "1";
+        }
+
+        function toggleFlip() {
+            isFlipped = !isFlipped;
+            cardInner.classList.toggle('flipped');
+            flipBtn.textContent = isFlipped ? "Show Term" : "Reveal Definition";
+        }
+
+        function nextCard() {
+            if (currentIndex < shuffledCards.length - 1) {
+                currentIndex++;
+                updateCard();
+            }
+        }
+
+        function prevCard() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateCard();
+            }
+        }
+
+        function shuffleDeck() {
+            for (let i = shuffledCards.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffledCards[i], shuffledCards[j]] = [shuffledCards[j], shuffledCards[i]];
+            }
+            currentIndex = 0;
+            updateCard();
+        }
+
+        // Event Listeners
+        cardContainer.addEventListener('click', toggleFlip);
+        flipBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleFlip();
+        });
+        
+        nextBtn.addEventListener('click', nextCard);
+        prevBtn.addEventListener('click', prevCard);
+        shuffleBtn.addEventListener('click', shuffleDeck);
+
+        // Keyboard Support
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                toggleFlip();
+            } else if (e.code === 'ArrowRight') {
+                nextCard();
+            } else if (e.code === 'ArrowLeft') {
+                prevCard();
+            }
+        });
+
+        // Initialize
+        updateCard();
+
+    </script>
+</body>
+</html>
